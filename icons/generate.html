@@ -1,0 +1,42 @@
+<!-- Open this file in a browser, right-click each canvas, and "Save image as" icon48.png / icon128.png -->
+<canvas id="c48" width="48" height="48"></canvas>
+<canvas id="c128" width="128" height="128"></canvas>
+<script>
+function draw(canvas) {
+  const s = canvas.width;
+  const ctx = canvas.getContext("2d");
+  const p = s * 0.1;
+
+  // Background rounded rect
+  ctx.fillStyle = "#1a1a2e";
+  ctx.beginPath();
+  ctx.roundRect(0, 0, s, s, s * 0.18);
+  ctx.fill();
+
+  // Play triangle
+  ctx.fillStyle = "#e94560";
+  const cx = s * 0.45, cy = s / 2, r = s * 0.22;
+  ctx.beginPath();
+  ctx.moveTo(cx - r * 0.5, cy - r);
+  ctx.lineTo(cx + r, cy);
+  ctx.lineTo(cx - r * 0.5, cy + r);
+  ctx.closePath();
+  ctx.fill();
+
+  // Expand arrows (corners)
+  ctx.strokeStyle = "#fff";
+  ctx.lineWidth = s * 0.05;
+  ctx.lineCap = "round";
+  const a = s * 0.18;
+  // top-left
+  ctx.beginPath(); ctx.moveTo(p, p + a); ctx.lineTo(p, p); ctx.lineTo(p + a, p); ctx.stroke();
+  // top-right
+  ctx.beginPath(); ctx.moveTo(s-p-a, p); ctx.lineTo(s-p, p); ctx.lineTo(s-p, p+a); ctx.stroke();
+  // bottom-left
+  ctx.beginPath(); ctx.moveTo(p, s-p-a); ctx.lineTo(p, s-p); ctx.lineTo(p+a, s-p); ctx.stroke();
+  // bottom-right
+  ctx.beginPath(); ctx.moveTo(s-p-a, s-p); ctx.lineTo(s-p, s-p); ctx.lineTo(s-p, s-p-a); ctx.stroke();
+}
+draw(document.getElementById("c48"));
+draw(document.getElementById("c128"));
+</script>

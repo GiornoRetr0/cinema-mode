@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Cinema Mode",
+  "version": "1.0",
+  "description": "Maximize any video to fill the browser tab",
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["activeTab"],
+  "commands": {
+    "toggle-cinema": {
+      "suggested_key": {
+        "default": "Alt+C"
+      },
+      "description": "Toggle cinema mode"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "action": {
+    "default_title": "Toggle Cinema Mode (Alt+C)"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["cinema.css"]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cinema-mode@extension",
+      "strict_min_version": "109.0"
+    }
+  }
+}
